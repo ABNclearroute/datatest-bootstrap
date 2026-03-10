@@ -1,60 +1,51 @@
-# datatest-platform
+# datatest-bootstrap
 
-CLI tool to quickly bootstrap a standardized testing framework for data product repositories.
+CLI (`dtp`) to bootstrap a standardized pytest testing framework for data product repos.
 
 ## Install
 
 ```bash
+# From source (after clone)
 pip install -e .
+
+# Or from GitHub
+pip install git+https://github.com/ABNclearroute/datatest-bootstrap.git
 ```
 
-## Usage
-
-**Bootstrap** a data product testing framework:
+## Quick start
 
 ```bash
+cd your-data-repo
 dtp bootstrap data-tests
+pip install -r requirements.txt
+pytest
 ```
 
-This creates:
-- `tests/unit/`, `tests/integration/`, `tests/bdd/` (with an example test)
-- `clients/snowflake_client.py`, `clients/airflow_client.py`
-- `pytest.ini`, `conftest.py`, `requirements.txt`
-- `.copilot-instructions.md` (GitHub Copilot guidance)
-- `.github/workflows/tests.yml` (CI pipeline)
+## Commands
 
-**Upgrade** (after `pip install -U datatest-platform`):
+| Command | Description |
+|---------|-------------|
+| `dtp bootstrap data-tests` | Create testing structure (tests/, clients/, pytest.ini, CI, etc.) |
+| `dtp validate` | Check that required files and folders exist |
+| `dtp upgrade` | Update templates (keeps your customizations) |
+| `dtp upgrade --force` | Overwrite all files with latest templates |
 
-```bash
-dtp upgrade           # Add new files, update config; keep customized files
-dtp upgrade --force   # Overwrite all files with latest templates
-```
+## What gets created
 
-**Validate** the setup:
+- **tests/** — `unit/`, `integration/`, `bdd/` (with example test)
+- **clients/** — `snowflake_client.py`, `airflow_client.py`
+- **Config** — `pytest.ini`, `conftest.py`, `requirements.txt`
+- **Copilot** — `.copilot-instructions.md` (AI prompt guidance)
+- **CI** — `.github/workflows/tests.yml`
 
-```bash
-dtp validate
-```
+## Upgrades
 
-Example output:
-```
-✓ tests/unit exists
-✓ tests/integration exists
-✓ tests/bdd exists
-✓ pytest.ini found
-✓ conftest.py found
-✓ CI workflow exists
-✓ .dtp-version found
-```
+After `pip install -U datatest-platform`:
 
-### File categories (for upgrades)
-
-| Category | Files | Upgrade behavior |
-|----------|-------|------------------|
-| **Overwritable** | pytest.ini, requirements.txt, .github/workflows/tests.yml | Always updated |
-| **Preserved** | conftest.py, clients/*, .copilot-instructions.md, tests/ | Skipped unless `--force` |
+- **`dtp upgrade`** — Updates config files (pytest.ini, requirements.txt, CI). Keeps customized files.
+- **`dtp upgrade --force`** — Overwrites everything with latest templates.
 
 ## Requirements
 
 - Python 3.9+
-- Typer
+- Typer (installed automatically)
